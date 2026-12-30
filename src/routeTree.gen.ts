@@ -62,7 +62,9 @@ import { Route as AppMasterbrokerFinancialReportImport } from './routes/_app/mas
 import { Route as AppMasterbrokerDepositmasterImport } from './routes/_app/masterbroker/depositmaster'
 import { Route as AppMasterbrokerDashboardImport } from './routes/_app/masterbroker/dashboard'
 import { Route as AppMasterbrokerClientDashboardImport } from './routes/_app/masterbroker/client-dashboard'
+import { Route as AppMasterbrokerBrokersImport } from './routes/_app/masterbroker/brokers'
 import { Route as AppMasterbrokerAddClientImport } from './routes/_app/masterbroker/add-client'
+import { Route as AppMasterbrokerAddBrokerImport } from './routes/_app/masterbroker/add-broker'
 import { Route as AppEprivateStatementImport } from './routes/_app/eprivate/statement'
 import { Route as AppEprivateEprivatereportsImport } from './routes/_app/eprivate/eprivatereports'
 import { Route as AppCompanybrokerMasterbrokerTableImport } from './routes/_app/companybroker/masterbroker-table'
@@ -112,6 +114,7 @@ import { Route as AppApprovalCustomerregisterapproveImport } from './routes/_app
 import { Route as NativeTokenUserPassImport } from './routes/_native/token.$user.$pass'
 import { Route as AppMasterbrokerUpdateClientIdImport } from './routes/_app/masterbroker/update-client.$id'
 import { Route as AppMasterbrokerClientDetailsIdImport } from './routes/_app/masterbroker/client-details.$id'
+import { Route as AppMasterbrokerBrokerDetailsIdImport } from './routes/_app/masterbroker/broker-details.$id'
 import { Route as AppCompanybrokerPendingtradeprofileIdImport } from './routes/_app/companybroker/pendingtradeprofile.$id'
 import { Route as AppCompanybrokerPendingbrokerbyIdImport } from './routes/_app/companybroker/pendingbrokerby.$id'
 import { Route as AppCompanybrokerPedningbrokerprofileIdImport } from './routes/_app/companybroker/pedningbrokerprofile.$id'
@@ -449,9 +452,21 @@ const AppMasterbrokerClientDashboardRoute =
     getParentRoute: () => AppRoute,
   } as any)
 
+const AppMasterbrokerBrokersRoute = AppMasterbrokerBrokersImport.update({
+  id: '/masterbroker/brokers',
+  path: '/masterbroker/brokers',
+  getParentRoute: () => AppRoute,
+} as any)
+
 const AppMasterbrokerAddClientRoute = AppMasterbrokerAddClientImport.update({
   id: '/masterbroker/add-client',
   path: '/masterbroker/add-client',
+  getParentRoute: () => AppRoute,
+} as any)
+
+const AppMasterbrokerAddBrokerRoute = AppMasterbrokerAddBrokerImport.update({
+  id: '/masterbroker/add-broker',
+  path: '/masterbroker/add-broker',
   getParentRoute: () => AppRoute,
 } as any)
 
@@ -770,6 +785,13 @@ const AppMasterbrokerClientDetailsIdRoute =
   AppMasterbrokerClientDetailsIdImport.update({
     id: '/masterbroker/client-details/$id',
     path: '/masterbroker/client-details/$id',
+    getParentRoute: () => AppRoute,
+  } as any)
+
+const AppMasterbrokerBrokerDetailsIdRoute =
+  AppMasterbrokerBrokerDetailsIdImport.update({
+    id: '/masterbroker/broker-details/$id',
+    path: '/masterbroker/broker-details/$id',
     getParentRoute: () => AppRoute,
   } as any)
 
@@ -1456,11 +1478,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppEprivateStatementImport
       parentRoute: typeof AppImport
     }
+    '/_app/masterbroker/add-broker': {
+      id: '/_app/masterbroker/add-broker'
+      path: '/masterbroker/add-broker'
+      fullPath: '/masterbroker/add-broker'
+      preLoaderRoute: typeof AppMasterbrokerAddBrokerImport
+      parentRoute: typeof AppImport
+    }
     '/_app/masterbroker/add-client': {
       id: '/_app/masterbroker/add-client'
       path: '/masterbroker/add-client'
       fullPath: '/masterbroker/add-client'
       preLoaderRoute: typeof AppMasterbrokerAddClientImport
+      parentRoute: typeof AppImport
+    }
+    '/_app/masterbroker/brokers': {
+      id: '/_app/masterbroker/brokers'
+      path: '/masterbroker/brokers'
+      fullPath: '/masterbroker/brokers'
+      preLoaderRoute: typeof AppMasterbrokerBrokersImport
       parentRoute: typeof AppImport
     }
     '/_app/masterbroker/client-dashboard': {
@@ -1743,6 +1779,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCompanybrokerPendingtradeprofileIdImport
       parentRoute: typeof AppImport
     }
+    '/_app/masterbroker/broker-details/$id': {
+      id: '/_app/masterbroker/broker-details/$id'
+      path: '/masterbroker/broker-details/$id'
+      fullPath: '/masterbroker/broker-details/$id'
+      preLoaderRoute: typeof AppMasterbrokerBrokerDetailsIdImport
+      parentRoute: typeof AppImport
+    }
     '/_app/masterbroker/client-details/$id': {
       id: '/_app/masterbroker/client-details/$id'
       path: '/masterbroker/client-details/$id'
@@ -1843,7 +1886,9 @@ interface AppRouteChildren {
   AppCompanybrokerMasterbrokerTableRoute: typeof AppCompanybrokerMasterbrokerTableRoute
   AppEprivateEprivatereportsRoute: typeof AppEprivateEprivatereportsRoute
   AppEprivateStatementRoute: typeof AppEprivateStatementRoute
+  AppMasterbrokerAddBrokerRoute: typeof AppMasterbrokerAddBrokerRoute
   AppMasterbrokerAddClientRoute: typeof AppMasterbrokerAddClientRoute
+  AppMasterbrokerBrokersRoute: typeof AppMasterbrokerBrokersRoute
   AppMasterbrokerClientDashboardRoute: typeof AppMasterbrokerClientDashboardRoute
   AppMasterbrokerDashboardRoute: typeof AppMasterbrokerDashboardRoute
   AppMasterbrokerDepositmasterRoute: typeof AppMasterbrokerDepositmasterRoute
@@ -1884,6 +1929,7 @@ interface AppRouteChildren {
   AppCompanybrokerPedningbrokerprofileIdRoute: typeof AppCompanybrokerPedningbrokerprofileIdRoute
   AppCompanybrokerPendingbrokerbyIdRoute: typeof AppCompanybrokerPendingbrokerbyIdRoute
   AppCompanybrokerPendingtradeprofileIdRoute: typeof AppCompanybrokerPendingtradeprofileIdRoute
+  AppMasterbrokerBrokerDetailsIdRoute: typeof AppMasterbrokerBrokerDetailsIdRoute
   AppMasterbrokerClientDetailsIdRoute: typeof AppMasterbrokerClientDetailsIdRoute
   AppMasterbrokerUpdateClientIdRoute: typeof AppMasterbrokerUpdateClientIdRoute
   AppBrokerTraderBrokertraderByidIdRoute: typeof AppBrokerTraderBrokertraderByidIdRoute
@@ -1962,7 +2008,9 @@ const AppRouteChildren: AppRouteChildren = {
     AppCompanybrokerMasterbrokerTableRoute,
   AppEprivateEprivatereportsRoute: AppEprivateEprivatereportsRoute,
   AppEprivateStatementRoute: AppEprivateStatementRoute,
+  AppMasterbrokerAddBrokerRoute: AppMasterbrokerAddBrokerRoute,
   AppMasterbrokerAddClientRoute: AppMasterbrokerAddClientRoute,
+  AppMasterbrokerBrokersRoute: AppMasterbrokerBrokersRoute,
   AppMasterbrokerClientDashboardRoute: AppMasterbrokerClientDashboardRoute,
   AppMasterbrokerDashboardRoute: AppMasterbrokerDashboardRoute,
   AppMasterbrokerDepositmasterRoute: AppMasterbrokerDepositmasterRoute,
@@ -2012,6 +2060,7 @@ const AppRouteChildren: AppRouteChildren = {
     AppCompanybrokerPendingbrokerbyIdRoute,
   AppCompanybrokerPendingtradeprofileIdRoute:
     AppCompanybrokerPendingtradeprofileIdRoute,
+  AppMasterbrokerBrokerDetailsIdRoute: AppMasterbrokerBrokerDetailsIdRoute,
   AppMasterbrokerClientDetailsIdRoute: AppMasterbrokerClientDetailsIdRoute,
   AppMasterbrokerUpdateClientIdRoute: AppMasterbrokerUpdateClientIdRoute,
   AppBrokerTraderBrokertraderByidIdRoute:
@@ -2124,7 +2173,9 @@ export interface FileRoutesByFullPath {
   '/companybroker/masterbroker-table': typeof AppCompanybrokerMasterbrokerTableRoute
   '/eprivate/eprivatereports': typeof AppEprivateEprivatereportsRoute
   '/eprivate/statement': typeof AppEprivateStatementRoute
+  '/masterbroker/add-broker': typeof AppMasterbrokerAddBrokerRoute
   '/masterbroker/add-client': typeof AppMasterbrokerAddClientRoute
+  '/masterbroker/brokers': typeof AppMasterbrokerBrokersRoute
   '/masterbroker/client-dashboard': typeof AppMasterbrokerClientDashboardRoute
   '/masterbroker/dashboard': typeof AppMasterbrokerDashboardRoute
   '/masterbroker/depositmaster': typeof AppMasterbrokerDepositmasterRoute
@@ -2165,6 +2216,7 @@ export interface FileRoutesByFullPath {
   '/companybroker/pedningbrokerprofile/$id': typeof AppCompanybrokerPedningbrokerprofileIdRoute
   '/companybroker/pendingbrokerby/$id': typeof AppCompanybrokerPendingbrokerbyIdRoute
   '/companybroker/pendingtradeprofile/$id': typeof AppCompanybrokerPendingtradeprofileIdRoute
+  '/masterbroker/broker-details/$id': typeof AppMasterbrokerBrokerDetailsIdRoute
   '/masterbroker/client-details/$id': typeof AppMasterbrokerClientDetailsIdRoute
   '/masterbroker/update-client/$id': typeof AppMasterbrokerUpdateClientIdRoute
   '/token/$user/$pass': typeof NativeTokenUserPassRoute
@@ -2244,7 +2296,9 @@ export interface FileRoutesByTo {
   '/companybroker/masterbroker-table': typeof AppCompanybrokerMasterbrokerTableRoute
   '/eprivate/eprivatereports': typeof AppEprivateEprivatereportsRoute
   '/eprivate/statement': typeof AppEprivateStatementRoute
+  '/masterbroker/add-broker': typeof AppMasterbrokerAddBrokerRoute
   '/masterbroker/add-client': typeof AppMasterbrokerAddClientRoute
+  '/masterbroker/brokers': typeof AppMasterbrokerBrokersRoute
   '/masterbroker/client-dashboard': typeof AppMasterbrokerClientDashboardRoute
   '/masterbroker/dashboard': typeof AppMasterbrokerDashboardRoute
   '/masterbroker/depositmaster': typeof AppMasterbrokerDepositmasterRoute
@@ -2285,6 +2339,7 @@ export interface FileRoutesByTo {
   '/companybroker/pedningbrokerprofile/$id': typeof AppCompanybrokerPedningbrokerprofileIdRoute
   '/companybroker/pendingbrokerby/$id': typeof AppCompanybrokerPendingbrokerbyIdRoute
   '/companybroker/pendingtradeprofile/$id': typeof AppCompanybrokerPendingtradeprofileIdRoute
+  '/masterbroker/broker-details/$id': typeof AppMasterbrokerBrokerDetailsIdRoute
   '/masterbroker/client-details/$id': typeof AppMasterbrokerClientDetailsIdRoute
   '/masterbroker/update-client/$id': typeof AppMasterbrokerUpdateClientIdRoute
   '/token/$user/$pass': typeof NativeTokenUserPassRoute
@@ -2369,7 +2424,9 @@ export interface FileRoutesById {
   '/_app/companybroker/masterbroker-table': typeof AppCompanybrokerMasterbrokerTableRoute
   '/_app/eprivate/eprivatereports': typeof AppEprivateEprivatereportsRoute
   '/_app/eprivate/statement': typeof AppEprivateStatementRoute
+  '/_app/masterbroker/add-broker': typeof AppMasterbrokerAddBrokerRoute
   '/_app/masterbroker/add-client': typeof AppMasterbrokerAddClientRoute
+  '/_app/masterbroker/brokers': typeof AppMasterbrokerBrokersRoute
   '/_app/masterbroker/client-dashboard': typeof AppMasterbrokerClientDashboardRoute
   '/_app/masterbroker/dashboard': typeof AppMasterbrokerDashboardRoute
   '/_app/masterbroker/depositmaster': typeof AppMasterbrokerDepositmasterRoute
@@ -2410,6 +2467,7 @@ export interface FileRoutesById {
   '/_app/companybroker/pedningbrokerprofile/$id': typeof AppCompanybrokerPedningbrokerprofileIdRoute
   '/_app/companybroker/pendingbrokerby/$id': typeof AppCompanybrokerPendingbrokerbyIdRoute
   '/_app/companybroker/pendingtradeprofile/$id': typeof AppCompanybrokerPendingtradeprofileIdRoute
+  '/_app/masterbroker/broker-details/$id': typeof AppMasterbrokerBrokerDetailsIdRoute
   '/_app/masterbroker/client-details/$id': typeof AppMasterbrokerClientDetailsIdRoute
   '/_app/masterbroker/update-client/$id': typeof AppMasterbrokerUpdateClientIdRoute
   '/_native/token/$user/$pass': typeof NativeTokenUserPassRoute
@@ -2491,7 +2549,9 @@ export interface FileRouteTypes {
     | '/companybroker/masterbroker-table'
     | '/eprivate/eprivatereports'
     | '/eprivate/statement'
+    | '/masterbroker/add-broker'
     | '/masterbroker/add-client'
+    | '/masterbroker/brokers'
     | '/masterbroker/client-dashboard'
     | '/masterbroker/dashboard'
     | '/masterbroker/depositmaster'
@@ -2532,6 +2592,7 @@ export interface FileRouteTypes {
     | '/companybroker/pedningbrokerprofile/$id'
     | '/companybroker/pendingbrokerby/$id'
     | '/companybroker/pendingtradeprofile/$id'
+    | '/masterbroker/broker-details/$id'
     | '/masterbroker/client-details/$id'
     | '/masterbroker/update-client/$id'
     | '/token/$user/$pass'
@@ -2610,7 +2671,9 @@ export interface FileRouteTypes {
     | '/companybroker/masterbroker-table'
     | '/eprivate/eprivatereports'
     | '/eprivate/statement'
+    | '/masterbroker/add-broker'
     | '/masterbroker/add-client'
+    | '/masterbroker/brokers'
     | '/masterbroker/client-dashboard'
     | '/masterbroker/dashboard'
     | '/masterbroker/depositmaster'
@@ -2651,6 +2714,7 @@ export interface FileRouteTypes {
     | '/companybroker/pedningbrokerprofile/$id'
     | '/companybroker/pendingbrokerby/$id'
     | '/companybroker/pendingtradeprofile/$id'
+    | '/masterbroker/broker-details/$id'
     | '/masterbroker/client-details/$id'
     | '/masterbroker/update-client/$id'
     | '/token/$user/$pass'
@@ -2733,7 +2797,9 @@ export interface FileRouteTypes {
     | '/_app/companybroker/masterbroker-table'
     | '/_app/eprivate/eprivatereports'
     | '/_app/eprivate/statement'
+    | '/_app/masterbroker/add-broker'
     | '/_app/masterbroker/add-client'
+    | '/_app/masterbroker/brokers'
     | '/_app/masterbroker/client-dashboard'
     | '/_app/masterbroker/dashboard'
     | '/_app/masterbroker/depositmaster'
@@ -2774,6 +2840,7 @@ export interface FileRouteTypes {
     | '/_app/companybroker/pedningbrokerprofile/$id'
     | '/_app/companybroker/pendingbrokerby/$id'
     | '/_app/companybroker/pendingtradeprofile/$id'
+    | '/_app/masterbroker/broker-details/$id'
     | '/_app/masterbroker/client-details/$id'
     | '/_app/masterbroker/update-client/$id'
     | '/_native/token/$user/$pass'
@@ -2882,7 +2949,9 @@ export const routeTree = rootRoute
         "/_app/companybroker/masterbroker-table",
         "/_app/eprivate/eprivatereports",
         "/_app/eprivate/statement",
+        "/_app/masterbroker/add-broker",
         "/_app/masterbroker/add-client",
+        "/_app/masterbroker/brokers",
         "/_app/masterbroker/client-dashboard",
         "/_app/masterbroker/dashboard",
         "/_app/masterbroker/depositmaster",
@@ -2923,6 +2992,7 @@ export const routeTree = rootRoute
         "/_app/companybroker/pedningbrokerprofile/$id",
         "/_app/companybroker/pendingbrokerby/$id",
         "/_app/companybroker/pendingtradeprofile/$id",
+        "/_app/masterbroker/broker-details/$id",
         "/_app/masterbroker/client-details/$id",
         "/_app/masterbroker/update-client/$id",
         "/_app/broker/trader/brokertraderByid/$id"
@@ -3236,8 +3306,16 @@ export const routeTree = rootRoute
       "filePath": "_app/eprivate/statement.tsx",
       "parent": "/_app"
     },
+    "/_app/masterbroker/add-broker": {
+      "filePath": "_app/masterbroker/add-broker.tsx",
+      "parent": "/_app"
+    },
     "/_app/masterbroker/add-client": {
       "filePath": "_app/masterbroker/add-client.tsx",
+      "parent": "/_app"
+    },
+    "/_app/masterbroker/brokers": {
+      "filePath": "_app/masterbroker/brokers.tsx",
       "parent": "/_app"
     },
     "/_app/masterbroker/client-dashboard": {
@@ -3398,6 +3476,10 @@ export const routeTree = rootRoute
     },
     "/_app/companybroker/pendingtradeprofile/$id": {
       "filePath": "_app/companybroker/pendingtradeprofile.$id.tsx",
+      "parent": "/_app"
+    },
+    "/_app/masterbroker/broker-details/$id": {
+      "filePath": "_app/masterbroker/broker-details.$id.tsx",
       "parent": "/_app"
     },
     "/_app/masterbroker/client-details/$id": {

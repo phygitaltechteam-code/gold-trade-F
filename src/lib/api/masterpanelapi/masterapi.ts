@@ -448,9 +448,10 @@ export const useActivateCustomer = () => {
     onSuccess: () => {
       toast.success('Status Changes!');
       queryClient.invalidateQueries({queryKey: ['customer']});
+      queryClient.invalidateQueries({queryKey: ['master-broker-limit']});
     },
-    onError: () => {
-      toast.error('Failed To Change Status!');
+    onError: (error: any) => {
+      toast.error(error?.response?.data?.message || 'Failed To Change Status!');
     },
   });
 };
@@ -469,8 +470,21 @@ export const activeCustomer = async (id: string, pin: string) => {
 };
 
 
+// Active brokers + active traders share one user limit
+export type MasterBrokerLimit = {
+  customerLimit: number;
+  customerCount: number;
+  brokerCount: number;
+  usedCount: number;
+};
+
+export const isUserLimitReached = (limit?: MasterBrokerLimit) =>
+  !!limit && limit.usedCount >= limit.customerLimit;
+
 export const useGetMasterBrokerLimit =  () => {
-  return useQuery({
+  return useQuery<MasterBrokerLimit>({
+    // Always recheck when a page opens, users may have been added since
+    refetchOnMount: 'always',
     queryKey: ['master-broker-limit'],
     queryFn:  getMasterBrokerLimit
   });

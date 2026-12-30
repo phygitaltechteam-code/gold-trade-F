@@ -40,8 +40,8 @@ export const useActivateCustomer = () => {
       toast.success('Status Changes!');
       queryClient.invalidateQueries({queryKey: ['customer']});
     },
-    onError: () => {
-      toast.error('Failed To Change Status!');
+    onError: (error: any) => {
+      toast.error(error?.response?.data?.message || 'Failed To Change Status!');
     },
   });
 };

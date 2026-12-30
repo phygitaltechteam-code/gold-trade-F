@@ -3,7 +3,6 @@ import { useNavigate } from '@tanstack/react-router';
 import { useAuthContext } from '@/context/AuthContext';
 import {
   Search,
-  Plus,
   TrendingUp,
   Users,
   Loader2,
@@ -17,9 +16,9 @@ import {
 import { Client } from './types';
 import { motion } from 'framer-motion';
 import GenericTable from '@/components/Forms/Table/GenericTable';
+import UserLimitAddButton from '@/components/masterbroker/UserLimitAddButton';
 import {
   useActivateCustomer,
-  useGetMasterBrokerLimit,
   useGetMasterClients,
 } from '@/lib/api/masterpanelapi/masterapi';
 
@@ -65,6 +64,10 @@ const StatCard = ({ title, value, trend, icon: Icon, isLoading }: any) => (
   </div>
 );
 
+// Added by a broker and never activated yet
+const isPendingApproval = (client: any) =>
+  !!client?.broker && !client?.user?.isActive && !client?.user?.isVerified;
+
 export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
@@ -79,8 +82,6 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
   const { mutateAsync: statusChange, isPending } = useActivateCustomer();
   const { data: responseData, refetch, isLoading } = useGetMasterClients();
   const [customerFilter, setCustomerFilter] = useState('all');
-
-  const { data: limit } = useGetMasterBrokerLimit();
 
   // Extract clients array from response - handle different response structures
   const clients = React.useMemo(() => {
@@ -179,7 +180,9 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
             ? !client.user?.isActive && !client.isDemo
             : customerFilter === 'demo'
               ? client.isDemo
-              : true;
+              : customerFilter === 'pending'
+                ? isPendingApproval(client)
+                : true;
 
     return (
       matchesSearch && matchesBroker && matchesSuperBroker && matchesCustomer
@@ -276,6 +279,15 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
       ),
     },
     {
+      header: 'Broker',
+      accessor: 'broker.user.fullname',
+      render: (row: Client) => (
+        <span className="whitespace-nowrap text-sm text-gray-900">
+          {row.broker?.user?.fullname || '-'}
+        </span>
+      ),
+    },
+    {
       header: 'Wallet Balance',
       accessor: 'wallets.amount',
       render: (row: Client) => {
@@ -358,6 +370,11 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
               />
               <div className="relative h-5 w-9 rounded-full bg-slate-200 transition-colors after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-all after:content-[''] peer-checked:bg-emerald-500 peer-checked:after:translate-x-4 peer-disabled:opacity-50" />
             </label>
+            {isPendingApproval(row) && (
+              <span className="whitespace-nowrap rounded-full bg-orange-100 px-2 py-0.5 text-xs font-medium text-orange-700">
+                Pending approval
+              </span>
+            )}
           </div>
         );
       },
@@ -376,20 +393,10 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
           Trader Management
         </h1>
 
-        <button
-          onClick={() => {
-            navigate({ to: '/masterbroker/add-client' });
-          }}
-          disabled={totalClients >= limit}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-md transition-all ${
-            totalClients >= limit
-              ? 'bg-gray-400 cursor-not-allowed opacity-70'
-              : 'bg-gradient-to-r from-orange-500 to-red-500 hover:scale-[1.02] hover:from-orange-600 hover:to-red-600'
-          }`}
-        >
-          <Plus className="h-4 w-4" />
-          {totalClients >= limit ? 'Add TraderLimit Reached' : 'Add Trader'}
-        </button>
+        <UserLimitAddButton
+          label="Add Trader"
+          onClick={() => navigate({to: '/masterbroker/add-client'})}
+        />
       </div>
 
       {/* Stats Cards Grid */}
@@ -445,6 +452,7 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
               <option value="active">Active Trader</option>
               <option value="inactive">Inactive Trader</option>
               <option value="demo">Demo Trader</option>
+              <option value="pending">Pending Approval</option>
             </select>
           </div>
         </div>

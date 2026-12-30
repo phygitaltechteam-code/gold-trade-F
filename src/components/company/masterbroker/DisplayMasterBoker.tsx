@@ -176,7 +176,7 @@ const DisplayMasterBroker = ({refreshTrigger}) => {
       ),
     },
     {
-      header: 'Customer Limit',
+      header: 'User Limit',
       accessor: 'customerLimit',
       render: (row) => (
         <span className="font-mono text-sm">{row.customerLimit }</span>

@@ -32,6 +32,7 @@ import { useNavigate } from '@tanstack/react-router';
 import toast from 'react-hot-toast';
 import GenericTable from '@/components/Forms/Table/GenericTable';
 import { FiEdit2, FiSave, FiX } from 'react-icons/fi';
+import { useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
 import {
   useAddMargin,
   useGetMasterClientById,
@@ -269,8 +270,10 @@ export const ClientDetail: React.FC = () => {
     type: '',
     password: '',
     stockHoldingLimit: '',
+    brokerId: '',
   });
 
+  const { data: brokers = [] } = useMasterBrokersBrokers();
   const updateCustomer = useUpdateCustomer();
   const { mutateAsync: sendDeposite, isPending: isDepositPending } = useMasterSendDeposite();
   const { mutateAsync: sendWithdraw, isPending: isWithdrawPending } = useSendWithdraw();
@@ -793,6 +796,14 @@ export const ClientDetail: React.FC = () => {
       render: (item: any) => <span>{formatIndianCurrency(item.masterBrokerCommission)}</span>
     },
     {
+      header: 'Broker Commission',
+      accessor: 'brokerCommission',
+      // Only traders under a broker have this commission
+      render: (item: any) => (
+        <span>{Number(item.brokerCommission) > 0 ? formatIndianCurrency(item.brokerCommission) : '-'}</span>
+      ),
+    },
+    {
       header: 'Action',
       accessor: 'action',
       render: (item: any) => {
@@ -975,6 +986,9 @@ export const ClientDetail: React.FC = () => {
       if (editData.type && editData.type !== displayClient?.type) {
         updateData.type = editData.type;
       }
+      if (editData.brokerId !== (displayClient?.brokerId || '')) {
+        updateData.brokerId = editData.brokerId; // '' removes the broker
+      }
 
       if (Object.keys(updateData).length === 0) {
         toast.error('No changes to save');
@@ -1006,6 +1020,7 @@ export const ClientDetail: React.FC = () => {
       password: '',
       type: '',
       stockHoldingLimit: '',
+      brokerId: '',
     });
     setIsEditing(false);
   };
@@ -1025,6 +1040,7 @@ export const ClientDetail: React.FC = () => {
       password: '',
       type: displayClient?.type || '',
       stockHoldingLimit: displayClient?.stockHoldingLimit || '',
+      brokerId: displayClient?.brokerId || '',
     });
     setIsEditing(true);
   };
@@ -1484,6 +1500,43 @@ export const ClientDetail: React.FC = () => {
               ) : (
                 <p className="text-sm text-black dark:text-white md:text-base">
                   {displayClient?.type || 'N/A'}
+                </p>
+              )}
+            </div>
+
+            {/* Optional broker under this master broker */}
+            <div>
+              <label className="mb-1 block text-xs font-medium text-black dark:text-white md:mb-2 md:text-sm">
+                Broker
+              </label>
+              {isEditing ? (
+                <>
+                  <select
+                    name="brokerId"
+                    value={editData.brokerId}
+                    onChange={(e) =>
+                      setEditData((prev) => ({ ...prev, brokerId: e.target.value }))
+                    }
+                    className="w-full rounded border-[1.5px] border-stroke bg-transparent px-3 py-1.5 text-sm text-black outline-none transition focus:border-primary md:px-4 md:py-2"
+                  >
+                    <option value="">No Broker</option>
+                    {brokers
+                      .filter((b) => b.isActive || b.id === displayClient?.brokerId)
+                      .map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.fullname} ({b.BKId}) - {b.brokeragePercent}%
+                        </option>
+                      ))}
+                  </select>
+                  <p className="mt-1 text-xs text-gray-500">
+                    The broker&apos;s % is added to this trader&apos;s commission on new orders.
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm text-black dark:text-white md:text-base">
+                  {displayClient?.broker
+                    ? `${displayClient.broker.user?.fullname} (${displayClient.broker.brokeragePercent}%)`
+                    : 'No Broker'}
                 </p>
               )}
             </div>

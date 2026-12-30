@@ -590,36 +590,28 @@ const MasterBrokerProfile = ({ id }: MasterBrokerProfileProps) => {
       ),
     },
     {
+      header: 'Area',
+      accessor: 'area',
+      render: (item: any) => <span>{item?.area || '-'}</span>,
+    },
+    {
       header: 'Commission',
-      accessor: 'commission',
+      accessor: 'brokeragePercent',
       render: (item: any) => (
         <span className="rounded border border-orange-100 bg-orange-50 px-2 py-1 text-xs font-bold text-orange-600">
-          {item?.commission ? `${item.commission}%` : '-'}
+          {item?.brokeragePercent ?? 0}%
         </span>
       ),
     },
     {
-      header: 'Total Brokers',
-      accessor: 'totalBrokers',
-      render: () => <span className="text-gray-700">-</span>,
+      header: 'Traders',
+      accessor: 'customers',
+      render: (item: any) => <span>{item?._count?.customers ?? 0}</span>,
     },
     {
-      header: 'Total Commission',
-      accessor: 'totalCommission',
-      render: (item: any) => (
-        <span className="font-medium text-gray-700">
-          {formatIndianCurrency(item?.totalCommission)}
-        </span>
-      ),
-    },
-    {
-      header: 'Pending Commission',
-      accessor: 'pendingCommission',
-      render: (item: any) => (
-        <span className="font-medium text-orange-500">
-          {formatIndianCurrency(item?.pendingCommission)}
-        </span>
-      ),
+      header: 'Status',
+      accessor: 'isActive',
+      render: (item: any) => <span>{item?.user?.isActive ? 'Active' : 'Inactive'}</span>,
     },
   ];
 
@@ -922,6 +914,15 @@ const MasterBrokerProfile = ({ id }: MasterBrokerProfileProps) => {
                 }`}
             >
               Traders ({tradersData.length || 0})
+            </button>
+            <button
+              onClick={() => setActiveTab('broker')}
+              className={`px-4 py-3 text-sm font-medium transition-colors hover:text-orange-500 md:px-6 md:py-4 ${activeTab === 'broker'
+                ? 'border-b-2 border-orange-500 text-orange-500'
+                : 'text-bodydark2'
+                }`}
+            >
+              Brokers ({brokersList.length})
             </button>
 
           </div>

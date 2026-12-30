@@ -206,10 +206,10 @@ export const MasterBrokerProfileInfo: React.FC<MasterBrokerProfileInfoProps> = (
             )}
           </div>
 
-          {/* Customer Limit */}
+          {/* User Limit (brokers + traders) */}
           <div>
             <label className="mb-1 block text-xs font-medium text-black dark:text-white md:mb-2 md:text-sm">
-              Trader Limit
+              User Limit (Brokers + Traders)
             </label>
             {isEditing ? (
               <input
@@ -217,7 +217,7 @@ export const MasterBrokerProfileInfo: React.FC<MasterBrokerProfileInfoProps> = (
                 name="customerLimit"
                 value={editData.customerLimit || ''}
                 onChange={handleInputChange}
-                placeholder="Enter customer limit"
+                placeholder="Enter user limit"
                 className="w-full rounded border-[1.5px] border-stroke bg-transparent px-3 py-1.5 text-sm text-black outline-none transition focus:border-primary active:border-primary dark:border-form-strokedark dark:bg-form-input dark:text-white md:px-4 md:py-2"
               />
             ) : (

@@ -5,6 +5,8 @@ import toast from 'react-hot-toast';
 import { z } from 'zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
+import { useGetMasterbrokerProfile } from '@/lib/react-query/masterbroker';
 import { useAuthContext } from '@/context/AuthContext';
 import { X, ZoomIn } from 'lucide-react';
 import GenericInputField from '@/components/Forms/Input/GenericInputField';
@@ -26,6 +28,9 @@ const CustomerSchema = z.object({
   password: z.string().min(1, "Password is required"),
 
   masterBrokerId: z.string().min(1, 'Please select a Broker'),
+
+  // Optional broker under this master broker
+  brokerId: z.string().optional(),
 
   area: z.string()
     .min(1, 'Area is required')
@@ -88,6 +93,7 @@ const AddClient = () => {
       aadharCardNumber: '',
       panCardNumber: '',
       masterBrokerId: '',
+      brokerId: '',
       isDemo: false,
       type: '' as any,
       stockHoldingLimit: 10,
@@ -96,6 +102,13 @@ const AddClient = () => {
       deliveryLeverage: 1,
     },
   });
+
+  const { data: allBrokers = [] } = useMasterBrokersBrokers(isMasterBroker);
+  const { data: profile } = useGetMasterbrokerProfile();
+  const brokers = allBrokers.filter((b) => b.isActive);
+  const selectedBroker = brokers.find((b) => b.id === methods.watch('brokerId'));
+  const ownCommission = Number(profile?.brokeragePercent) || 0;
+  const brokerCommission = Number(selectedBroker?.brokeragePercent) || 0;
 
   const [images, setImages] = useState({
     aadharCardF: null,
@@ -279,6 +292,10 @@ const AddClient = () => {
       }
       if (data.masterBrokerId) {
         formDataToSend.append('masterBrokerId', data.masterBrokerId);
+      }
+
+      if (data.brokerId) {
+        formDataToSend.append('brokerId', data.brokerId);
       }
 
       // IMAGES
@@ -468,6 +485,31 @@ const AddClient = () => {
                 {methods.formState.errors.type && (
                   <p className="mt-1 text-xs text-red-500">
                     {methods.formState.errors.type.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Broker - Optional */}
+              <div className="mb-2 sm:mb-4">
+                <label htmlFor="brokerId" className="text-gray-700 mb-1 block text-sm font-medium sm:mb-2">
+                  Broker (Optional)
+                </label>
+                <select
+                  id="brokerId"
+                  {...methods.register('brokerId')}
+                  className="w-full cursor-pointer rounded border-[1.7px] border-stroke bg-transparent px-3 py-1 text-black outline-none focus:border-primary"
+                >
+                  <option value="">No Broker</option>
+                  {brokers.map((b) => (
+                    <option key={b.id} value={b.id}>
+                      {b.fullname} ({b.BKId}) - {b.brokeragePercent}%
+                    </option>
+                  ))}
+                </select>
+                {selectedBroker && (
+                  <p className="mt-1 text-xs text-gray-600">
+                    Trader commission: {ownCommission}% + {brokerCommission}% ={' '}
+                    <strong>{Number((ownCommission + brokerCommission).toFixed(6))}%</strong>
                   </p>
                 )}
               </div>

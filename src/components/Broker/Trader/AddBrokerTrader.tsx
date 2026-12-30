@@ -1,5 +1,6 @@
 import { useAddCustomer } from '@/lib/api/addcustomer';
 import { useGetBrokerData } from '@/lib/api/addbroker';
+import { useGetBrokerProfile } from '@/lib/react-query/brokerprofile';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import toast from 'react-hot-toast';
@@ -150,6 +151,16 @@ const AddBrokerTrader = () => {
             methods.setValue('brokerId', user.id);
         }
     }, [isSuperBroker, user]);
+
+    // A broker under a master broker adds traders only for itself; the master broker approves them
+    const { data: brokerProfile } = useGetBrokerProfile();
+    const isUnderMasterBroker = !!brokerProfile?.masterBrokerId;
+
+    useEffect(() => {
+        if (isUnderMasterBroker) {
+            methods.setValue('brokerId', brokerProfile.id);
+        }
+    }, [isUnderMasterBroker, brokerProfile?.id]);
 
     // Handle phone number input - only allow digits
     const handlePhoneNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -317,6 +328,11 @@ const AddBrokerTrader = () => {
             await addCustomer.mutateAsync(formDataToSend);
             resetForm();
             //   toast.success('Customer registered successfully!');
+            if (isUnderMasterBroker) {
+                toast.success('Trader sent to your Master Broker for approval');
+                navigate({ to: '/broker/trader/brokertrader' });
+                return;
+            }
             navigate({ to: '/clients/mainpage' });
         } catch (error: any) {
             console.error('Error:', error);

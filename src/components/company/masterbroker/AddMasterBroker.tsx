@@ -30,7 +30,7 @@ const BrokerSchema = z.object({
     .min(0, 'Commission must be a positive number'),
 
   customerLimit: z.coerce.number()
-    .min(0, 'Customer limit must be a positive number'),
+    .min(0, 'User limit must be a positive number'),
 
   // Optional fields
   aadharCardNumber: z.string()
@@ -394,14 +394,14 @@ const AddMasterBroker = () => {
                 placeholder="Enter commission percentage"
               />
 
-              {/* Customer Limit - Required */}
+              {/* User Limit (brokers + traders) - Required */}
               <GenericInputField
                 name="customerLimit"
-                label="Trader Limit"
+                label="User Limit (Brokers + Traders)"
                 type="number"
                 required
                 step="any"
-                placeholder="Enter Trader Limit"
+                placeholder="Enter User Limit"
               />
 
               {/* ===== OPTIONAL FIELDS BELOW ===== */}

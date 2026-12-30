@@ -310,6 +310,11 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                   icon: <LayoutDashboard size={22} />,
                 },
                 {
+                  label: 'Broker',
+                  path: '/masterbroker/brokers',
+                  icon: <TbUserStar size={22} />,
+                },
+                {
                   label: 'Trader List',
                   path: '/masterbroker/client-dashboard',
                   icon: <UserCog size={22} />,

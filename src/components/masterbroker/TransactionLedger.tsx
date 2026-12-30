@@ -807,7 +807,19 @@ const TransactionLedger = () => {
         );
       },
     },
-    { header: 'Master Broker Commission', accessor: 'masterBrokerCommission' },
+    {
+      header: 'Master Broker Commission',
+      accessor: 'masterBrokerCommission',
+      render: (item: any) => <span>{formatIndianCurrency(item.masterBrokerCommission || 0)}</span>,
+    },
+    {
+      header: 'Broker Commission',
+      accessor: 'brokerCommission',
+      // Only traders under a broker have this commission
+      render: (item: any) => (
+        <span>{Number(item.brokerCommission) > 0 ? formatIndianCurrency(item.brokerCommission) : '-'}</span>
+      ),
+    },
     {
       header: 'Action',
       accessor: 'action',
