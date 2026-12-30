@@ -40,6 +40,7 @@ import { ClientWalletModal } from './ClientWalletModal';
 import { ClientMarginModal } from './ClientMarginModal';
 import { ClientTabs } from './ClientTabs';
 import { useAuthContext } from '@/context/AuthContext';
+import { walletTotal } from '@/utils/walletTotal';
 
 const formatQtyLot = (item: any) => {
   if (!item) return '-';
@@ -1056,9 +1057,10 @@ export const ClientDetail: React.FC = () => {
     }
 
     if (walletActionType === 'withdraw') {
+      // Blocked money cannot be withdrawn
       const currentBalance = parseFloat(displayClient?.wallets?.amount || '0');
       if (parseFloat(walletAmount) > currentBalance) {
-        toast.error('Insufficient balance');
+        toast.error(`Only ₹${currentBalance.toLocaleString('en-IN')} is available, the rest is blocked`);
         return;
       }
     }
@@ -1158,7 +1160,7 @@ export const ClientDetail: React.FC = () => {
   const phone = displayClient?.user?.phoneNumber || 'N/A';
   const isActive = displayClient?.user?.isActive || false;
   const isVerified = displayClient?.user?.isVerified || false;
-  const walletAmountValue = parseFloat(displayClient?.wallets?.amount || '0');
+  const walletAmountValue = walletTotal(displayClient?.wallets);
   const blockedAmount = parseFloat(
     displayClient?.wallets?.blockedAmount || '0',
   );
@@ -1285,6 +1287,7 @@ export const ClientDetail: React.FC = () => {
         walletActionType={walletActionType}
         setWalletActionType={setWalletActionType}
         walletAmountValue={walletAmountValue}
+        blockedAmount={blockedAmount}
         walletAmount={walletAmount}
         setWalletAmount={setWalletAmount}
         walletPin={walletPin}

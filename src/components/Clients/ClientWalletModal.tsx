@@ -7,6 +7,7 @@ interface ClientWalletModalProps {
   walletActionType: 'add' | 'withdraw';
   setWalletActionType: (val: 'add' | 'withdraw') => void;
   walletAmountValue: number;
+  blockedAmount: number;
   walletAmount: string;
   setWalletAmount: (val: string) => void;
   walletPin: string;
@@ -23,6 +24,7 @@ export const ClientWalletModal: React.FC<ClientWalletModalProps> = ({
   walletActionType,
   setWalletActionType,
   walletAmountValue,
+  blockedAmount,
   walletAmount,
   setWalletAmount,
   walletPin,
@@ -47,7 +49,10 @@ export const ClientWalletModal: React.FC<ClientWalletModalProps> = ({
             Current Wallet Balance
           </label>
           <div className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900">
-            ₹{walletAmountValue.toLocaleString()}
+            ₹{walletAmountValue.toLocaleString('en-IN')}
+            <span className="ml-2 text-xs font-medium text-emerald-600">
+              Available: ₹{(walletAmountValue - blockedAmount).toLocaleString('en-IN')}
+            </span>
           </div>
         </div>
 

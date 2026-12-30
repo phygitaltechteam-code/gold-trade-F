@@ -22,6 +22,7 @@ import { useActivateCustomer, useGetClients } from '@/lib/react-query/client';
 import GenericTable from '@/components/Forms/Table/GenericTable';
 import { useBrokerGetAllSuperBrocker, useGetBrokerClients } from './broekrtradermutaion';
 import { Client } from '../Customer/Customertypes';
+import { walletTotal } from '@/utils/walletTotal';
 
 interface ClientDashboardProps {
   onSelectClient?: (client: Client) => void;
@@ -106,9 +107,7 @@ export const BrokerTrader: React.FC<ClientDashboardProps> = () => {
     (sum: number, c: Client) => {
       const balance = c.walletBalance !== undefined
         ? Number(c.walletBalance)
-        : (typeof c.wallets?.amount === 'number'
-          ? c.wallets.amount
-          : parseFloat(c.wallets?.amount as string) || 0);
+        : walletTotal(c?.wallets);
       return sum + balance;
     },
     0,
@@ -155,9 +154,7 @@ export const BrokerTrader: React.FC<ClientDashboardProps> = () => {
     clients.length > 0
       ? (clients[clients.length - 1]?.walletBalance !== undefined
         ? Number(clients[clients.length - 1]?.walletBalance)
-        : (typeof clients[clients.length - 1]?.wallets?.amount === 'number'
-          ? (clients[clients.length - 1]?.wallets?.amount as number)
-          : parseFloat(clients[clients.length - 1]?.wallets?.amount as string) || 0))
+        : walletTotal(clients[clients.length - 1]?.wallets))
       : 0;
 
   // const filteredClients = clients.filter((client: Client) => {
@@ -302,9 +299,7 @@ export const BrokerTrader: React.FC<ClientDashboardProps> = () => {
       render: (row: Client) => {
         const amount = row.walletBalance !== undefined
           ? Number(row.walletBalance)
-          : (typeof row.wallets?.amount === 'number'
-            ? row.wallets.amount
-            : parseFloat(row.wallets?.amount as string) || 0);
+          : walletTotal(row?.wallets);
         return (
           <span className="whitespace-nowrap text-sm text-gray-900">
             ₹{amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}

@@ -49,6 +49,7 @@ import {
 } from '@/lib/api/masterpanelapi/ledgerActionApi';
 import { formatIndianCurrency } from '@/utils/formatIndianNumber';
 import { useAuthContext } from '@/context/AuthContext';
+import { walletTotal } from '@/utils/walletTotal';
 
 // Document Card Component
 const DocCard = ({ name, type, status, icon: Icon, color, url }: any) => (
@@ -1064,9 +1065,10 @@ export const ClientDetail: React.FC = () => {
     }
 
     if (walletActionType === 'withdraw') {
+      // Blocked money cannot be withdrawn
       const currentBalance = parseFloat(displayClient?.wallets?.amount || '0');
       if (parseFloat(walletAmount) > currentBalance) {
-        toast.error('Insufficient balance');
+        toast.error(`Only ₹${currentBalance.toLocaleString('en-IN')} is available, the rest is blocked`);
         return;
       }
     }
@@ -1174,7 +1176,7 @@ export const ClientDetail: React.FC = () => {
   const stockHoldingLimit = displayClient?.stockHoldingLimit || 'N/A';
   const isActive = displayClient?.user?.isActive || false;
   const isVerified = displayClient?.user?.isVerified || false;
-  const walletAmountValue = parseFloat(displayClient?.wallets?.amount || '0');
+  const walletAmountValue = walletTotal(displayClient?.wallets);
   const blockedAmount = parseFloat(displayClient?.wallets?.blockedAmount || '0');
   const aadharNumber = displayClient?.aadharCardNumber || 'N/A';
   const hasDocuments = displayClient?.aadharCard || displayClient?.panCard || displayClient?.passport || displayClient?.photo;
@@ -1245,7 +1247,8 @@ export const ClientDetail: React.FC = () => {
             {formatIndianCurrency(walletAmountValue)}
           </div>
           <div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600">
-            <ArrowUpRight className="h-3 w-3" /> Available Balance
+            <ArrowUpRight className="h-3 w-3" /> Available:{' '}
+            {formatIndianCurrency(walletAmountValue - blockedAmount)}
           </div>
         </div>
 
@@ -1519,7 +1522,7 @@ export const ClientDetail: React.FC = () => {
                     }
                     className="w-full rounded border-[1.5px] border-stroke bg-transparent px-3 py-1.5 text-sm text-black outline-none transition focus:border-primary md:px-4 md:py-2"
                   >
-                    <option value="">No Broker</option>
+                    <option value="">Admin</option>
                     {brokers
                       .filter((b) => b.isActive || b.id === displayClient?.brokerId)
                       .map((b) => (
@@ -1536,7 +1539,7 @@ export const ClientDetail: React.FC = () => {
                 <p className="text-sm text-black dark:text-white md:text-base">
                   {displayClient?.broker
                     ? `${displayClient.broker.user?.fullname} (${displayClient.broker.brokeragePercent}%)`
-                    : 'No Broker'}
+                    : 'Admin'}
                 </p>
               )}
             </div>
@@ -1759,6 +1762,9 @@ export const ClientDetail: React.FC = () => {
               </label>
               <div className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-900">
                 {formatIndianCurrency(walletAmountValue)}
+                <span className="ml-2 text-xs font-medium text-emerald-600">
+                  Available: {formatIndianCurrency(walletAmountValue - blockedAmount)}
+                </span>
               </div>
             </div>
 

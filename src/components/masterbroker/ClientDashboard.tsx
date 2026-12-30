@@ -21,6 +21,7 @@ import {
   useActivateCustomer,
   useGetMasterClients,
 } from '@/lib/api/masterpanelapi/masterapi';
+import { walletTotal } from '@/utils/walletTotal';
 
 interface ClientDashboardProps {
   onSelectClient?: (client: Client) => void;
@@ -124,7 +125,7 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
     (c: Client) => !c.isKycCompleted && !c.user?.isRejected,
   ).length;
   const totalAUM = clients.reduce(
-    (sum: number, c: Client) => sum + (parseFloat(c.wallets?.amount) || 0),
+    (sum: number, c: Client) => sum + walletTotal(c.wallets),
     0,
   );
 
@@ -154,7 +155,7 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
 
   const lastWalletBalance =
     clients.length > 0
-      ? parseFloat(clients[clients.length - 1]?.wallets?.amount) || 0
+      ? walletTotal(clients[clients.length - 1]?.wallets)
       : 0;
 
   const filteredClients = clients.filter((client: Client) => {
@@ -291,7 +292,7 @@ export const ClientDashboard: React.FC<ClientDashboardProps> = () => {
       header: 'Wallet Balance',
       accessor: 'wallets.amount',
       render: (row: Client) => {
-        const amount = parseFloat(row.wallets?.amount) || 0;
+        const amount = walletTotal(row.wallets);
         return (
           <span className="whitespace-nowrap text-sm  text-gray-900">
             {formatTableCurrency(amount)}

@@ -19,6 +19,7 @@ import { ClientProfileInfo } from '@/components/Clients/ClientProfileInfo';
 import { BrokerTraderProfile } from './BrokerTraderProfie';
 import { useAuthContext } from '@/context/AuthContext';
 import { formatIndianCurrency } from '@/utils/formatIndianNumber';
+import { walletTotal } from '@/utils/walletTotal';
 
 const formatQtyLot = (item: any) => {
     if (!item) return '-';
@@ -499,7 +500,7 @@ export const BrokerTraderById: React.FC = () => {
     const phone = displayClient?.user?.phoneNumber || 'N/A';
     const isActive = displayClient?.user?.isActive || false;
     const isVerified = displayClient?.user?.isVerified || false;
-    const walletAmountValue = parseFloat(displayClient?.wallets?.amount || '0');
+    const walletAmountValue = walletTotal(displayClient?.wallets);
     const blockedAmount = parseFloat(
         displayClient?.wallets?.blockedAmount || '0',
     );

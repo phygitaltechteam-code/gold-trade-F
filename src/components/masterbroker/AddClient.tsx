@@ -499,7 +499,7 @@ const AddClient = () => {
                   {...methods.register('brokerId')}
                   className="w-full cursor-pointer rounded border-[1.7px] border-stroke bg-transparent px-3 py-1 text-black outline-none focus:border-primary"
                 >
-                  <option value="">No Broker</option>
+                  <option value="">Admin</option>
                   {brokers.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.fullname} ({b.BKId}) - {b.brokeragePercent}%

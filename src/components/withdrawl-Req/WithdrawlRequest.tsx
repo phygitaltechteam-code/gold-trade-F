@@ -96,6 +96,7 @@ interface WithdrawalRequest {
   brokerNumber: string;
   superBrokerNumber: string;
   walletBalance: number;
+  availableBalance: number;
   amount: number;
   withdrawType: string;
   detailAmount: number;
@@ -260,6 +261,7 @@ export default function WithdrawalRequest() {
           superBrokerNumber: item.superBrokerId || '-',
 
           walletBalance: walletBalance,
+          availableBalance: Number(item.availableBalance) || 0,
           amount: amount,
 
           withdrawType: 'Bank Transfer',
@@ -437,6 +439,9 @@ export default function WithdrawalRequest() {
       accessor: (row: WithdrawalRequest) => (
         <div className="text-gray-900 text-left text-sm">
           {formatCurrency(row.walletBalance)}
+          <div className="text-xs text-emerald-600">
+            Available: {formatCurrency(row.availableBalance)}
+          </div>
         </div>
       ),
     },

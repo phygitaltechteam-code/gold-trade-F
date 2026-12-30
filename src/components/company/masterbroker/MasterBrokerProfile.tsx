@@ -22,6 +22,7 @@ import GenericTable from '@/components/Forms/Table/GenericTable';
 import { formatIndianCurrency, formatIndianNumber } from '@/utils/formatIndianNumber';
 import { RefreshCcw } from 'lucide-react';
 import { useAuthContext } from '@/context/AuthContext';
+import { walletTotal } from '@/utils/walletTotal';
 
 interface MasterBrokerProfileProps {
   id: string;
@@ -430,7 +431,7 @@ const MasterBrokerProfile = ({ id }: MasterBrokerProfileProps) => {
       header: 'Wallet Balance',
       accessor: 'walletBalance',
       render: (item: any) => {
-        const amount = item?.walletBalance || item?.wallets?.amount || 0;
+        const amount = item?.walletBalance ?? walletTotal(item?.wallets);
         return (
           <span className="font-medium text-gray-900">
             {formatIndianCurrency(amount)}

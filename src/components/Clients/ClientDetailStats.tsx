@@ -27,7 +27,8 @@ export const ClientDetailStats: React.FC<ClientDetailStatsProps> = ({
           {formatIndianCurrency((walletAmountValue).toFixed(2))}
         </div>
         <div className="mt-1 flex items-center gap-1 text-xs font-medium text-emerald-600">
-          <ArrowUpRight className="h-3 w-3" /> Available Balance
+          <ArrowUpRight className="h-3 w-3" /> Available:{' '}
+          {formatIndianCurrency((walletAmountValue - blockedAmount).toFixed(2))}
         </div>
       </div>
 
