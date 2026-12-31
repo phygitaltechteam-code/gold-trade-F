@@ -19,7 +19,16 @@ export type MasterBrokersBroker = {
   totalCommission?: number;
   totalPaidCommission?: number | string;
   totalActiveTraders?: number;
+  // Null: no limit. The count has active traders and those waiting for approval, without demo
+  traderLimit?: number | null;
+  traderCount?: number;
 };
+
+export const isTraderLimitReached = (
+  broker?: Pick<MasterBrokersBroker, 'traderLimit' | 'traderCount'>,
+) =>
+  broker?.traderLimit != null &&
+  (broker.traderCount ?? 0) >= broker.traderLimit;
 
 const showError = (error: any, fallback: string) => {
   const data = error?.response?.data;

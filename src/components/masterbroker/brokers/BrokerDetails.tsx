@@ -113,6 +113,12 @@ const BrokerDetails = () => {
       value: String(broker.brokeragePercent ?? 0),
     },
     {
+      name: 'traderLimit',
+      label: `Trader Limit (${broker.traderCount ?? 0} used)`,
+      value: broker.traderLimit == null ? '' : String(broker.traderLimit),
+      emptyText: 'No limit',
+    },
+    {
       name: 'aadharCardNumber',
       label: 'Aadhar Number',
       value: broker.aadharCardNumber || '',
@@ -133,7 +139,10 @@ const BrokerDetails = () => {
     const changes: Record<string, unknown> = {};
     fields.forEach(({name, value}) => {
       const next = form[name].trim();
-      if (next && next !== value) changes[name] = next;
+      // An empty trader limit means no limit, so it is sent
+      if (next !== value && (next || name === 'traderLimit')) {
+        changes[name] = next;
+      }
     });
     if (form.password) changes.password = form.password;
 
@@ -143,6 +152,9 @@ const BrokerDetails = () => {
       !(commission >= 0 && commission <= 100)
     ) {
       return setFormError('Commission must be a number from 0 to 100');
+    }
+    if (!/^[0-9]{0,6}$/.test(form.traderLimit.trim())) {
+      return setFormError('Trader limit must be a whole number');
     }
     if (!/^[0-9]{10}$/.test(form.phoneNumber)) {
       return setFormError('Phone number must be exactly 10 digits');
@@ -264,7 +276,7 @@ const BrokerDetails = () => {
           )}
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {fields.map(({name, label, value}) => (
+          {fields.map(({name, label, value, emptyText = '-'}) => (
             <div key={name}>
               <label
                 htmlFor={name}
@@ -277,10 +289,11 @@ const BrokerDetails = () => {
                   id={name}
                   value={form[name]}
                   onChange={(e) => setForm({...form, [name]: e.target.value})}
+                  placeholder={emptyText === '-' ? undefined : emptyText}
                   className={inputClass}
                 />
               ) : (
-                <p className="text-sm text-black">{value || '-'}</p>
+                <p className="text-sm text-black">{value || emptyText}</p>
               )}
             </div>
           ))}
@@ -306,7 +319,9 @@ const BrokerDetails = () => {
         </div>
         {form && (
           <p className="mt-3 text-xs text-slate-500">
-            A new commission applies to orders placed after you save.
+            A new commission applies to orders placed after you save. Leave the
+            trader limit empty for no limit; a lower limit keeps the existing
+            traders.
           </p>
         )}
         {form && formError && (

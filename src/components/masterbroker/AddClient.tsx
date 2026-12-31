@@ -5,7 +5,7 @@ import toast from 'react-hot-toast';
 import { z } from 'zod';
 import { FormProvider, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
+import { isTraderLimitReached, useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
 import { useGetMasterbrokerProfile } from '@/lib/react-query/masterbroker';
 import { useAuthContext } from '@/context/AuthContext';
 import { X, ZoomIn } from 'lucide-react';
@@ -503,6 +503,7 @@ const AddClient = () => {
                   {brokers.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.fullname} ({b.BKId}) - {b.brokeragePercent}%
+                      {isTraderLimitReached(b) ? ' - Trader limit full' : ''}
                     </option>
                   ))}
                 </select>

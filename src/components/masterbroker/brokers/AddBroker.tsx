@@ -17,6 +17,9 @@ const BrokerSchema = z.object({
     .number({invalid_type_error: 'Commission must be a number'})
     .min(0, 'Commission cannot be negative')
     .max(100, 'Commission must be 100 or less'),
+  traderLimit: z
+    .string()
+    .regex(/^[0-9]{0,6}$/, 'Trader limit must be a whole number'),
   aadharCardNumber: z
     .string()
     .regex(/^([0-9]{12})?$/, 'Aadhar number must be exactly 12 digits'),
@@ -42,6 +45,7 @@ const AddBroker = () => {
       password: '',
       area: '',
       commission: 0,
+      traderLimit: '',
       aadharCardNumber: '',
     },
   });
@@ -140,6 +144,19 @@ const AddBroker = () => {
                 <p className="mt-1 text-xs text-slate-500">
                   Charged to this broker&apos;s traders on top of your own
                   commission.
+                </p>
+              </div>
+              <div>
+                <GenericInputField
+                  name="traderLimit"
+                  label="Trader Limit (Optional)"
+                  type="text"
+                  maxLength={6}
+                  placeholder="e.g. 10"
+                />
+                <p className="mt-1 text-xs text-slate-500">
+                  How many traders this broker can add. Leave empty for no
+                  limit.
                 </p>
               </div>
               <GenericInputField

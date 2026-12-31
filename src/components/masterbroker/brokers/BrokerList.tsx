@@ -3,6 +3,7 @@ import {useNavigate} from '@tanstack/react-router';
 import GenericTable from '@/components/Forms/Table/GenericTable';
 import UserLimitAddButton from '@/components/masterbroker/UserLimitAddButton';
 import {
+  isTraderLimitReached,
   MasterBrokersBroker,
   useMasterBrokersBrokers,
 } from '@/lib/api/masterpanelapi/brokerapi';
@@ -37,6 +38,16 @@ const BrokerList = () => {
     {
       header: 'Active Traders',
       accessor: (row: MasterBrokersBroker) => row.totalActiveTraders ?? 0,
+    },
+    {
+      header: 'Trader Limit',
+      accessor: (row: MasterBrokersBroker) => (
+        <span className={isTraderLimitReached(row) ? 'text-red-600' : ''}>
+          {row.traderLimit == null
+            ? 'No limit'
+            : `${row.traderCount ?? 0} / ${row.traderLimit}`}
+        </span>
+      ),
     },
     {
       header: 'Total Commission',

@@ -23,6 +23,8 @@ import GenericTable from '@/components/Forms/Table/GenericTable';
 import { useBrokerGetAllSuperBrocker, useGetBrokerClients } from './broekrtradermutaion';
 import { Client } from '../Customer/Customertypes';
 import { walletTotal } from '@/utils/walletTotal';
+import { useGetBrokerProfile } from '@/lib/react-query/brokerprofile';
+import { isTraderLimitReached } from '@/lib/api/masterpanelapi/brokerapi';
 
 interface ClientDashboardProps {
   onSelectClient?: (client: Client) => void;
@@ -79,6 +81,9 @@ export const BrokerTrader: React.FC<ClientDashboardProps> = () => {
 
   const { data: allSuperBrocker } = useBrokerGetAllSuperBrocker();
   const { data: clients = [], refetch, isLoading, isFetching } = useGetBrokerClients();
+  // Set by the master broker of this broker
+  const { data: profile, refetch: refetchProfile } = useGetBrokerProfile();
+  const limitReached = isTraderLimitReached(profile);
   const [customerFilter, setCustomerFilter] = useState("all");
 
   // Extract unique broker names for filter
@@ -436,19 +441,34 @@ export const BrokerTrader: React.FC<ClientDashboardProps> = () => {
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => refetch()}
+            onClick={() => {
+              refetch();
+              refetchProfile();
+            }}
             disabled={isFetching}
             className="rounded bg-orange-500 flex px-1 py-2 text-sm font-medium text-white transition-colors hover:bg-orange-600 mr-2"
           >
             <RefreshCw className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`} />
             Refresh
           </button>
+          {profile?.traderLimit != null && (
+            <span className={`text-sm ${limitReached ? 'text-red-600' : 'text-slate-600'}`}>
+              Trader Limit:{' '}
+              <strong>
+                {profile.traderCount} / {profile.traderLimit}
+              </strong>
+            </span>
+          )}
           <button
             onClick={() => navigate({ to: '/broker/trader/addbrokertrader' })}
-            className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2 text-sm font-semibold text-white shadow-md transition-all hover:scale-[1.02] hover:from-orange-600 hover:to-red-600"
+            disabled={limitReached}
+            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-md transition-all ${limitReached
+              ? 'cursor-not-allowed bg-slate-500'
+              : 'bg-gradient-to-r from-orange-500 to-red-500 hover:scale-[1.02] hover:from-orange-600 hover:to-red-600'
+              }`}
           >
             <Plus className="h-4 w-4" />
-            Add Trader
+            {limitReached ? 'Trader Limit Reached' : 'Add Trader'}
           </button>
         </div>
 

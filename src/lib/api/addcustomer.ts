@@ -30,6 +30,7 @@ export const useAddCustomer = () => {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
       queryClient.invalidateQueries({ queryKey: ['brocker'] });
       queryClient.invalidateQueries({ queryKey: ['get-broker'] });
+      queryClient.invalidateQueries({ queryKey: ['brokerprofile'] });
     },
     onError: (error: any) => {
       console.log('Customer registration error:', error);

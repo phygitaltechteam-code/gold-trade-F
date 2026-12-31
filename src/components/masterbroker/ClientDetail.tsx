@@ -32,7 +32,7 @@ import { useNavigate } from '@tanstack/react-router';
 import toast from 'react-hot-toast';
 import GenericTable from '@/components/Forms/Table/GenericTable';
 import { FiEdit2, FiSave, FiX } from 'react-icons/fi';
-import { useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
+import { isTraderLimitReached, useMasterBrokersBrokers } from '@/lib/api/masterpanelapi/brokerapi';
 import {
   useAddMargin,
   useGetMasterClientById,
@@ -1528,6 +1528,7 @@ export const ClientDetail: React.FC = () => {
                       .map((b) => (
                         <option key={b.id} value={b.id}>
                           {b.fullname} ({b.BKId}) - {b.brokeragePercent}%
+                          {isTraderLimitReached(b) ? ' - Trader limit full' : ''}
                         </option>
                       ))}
                   </select>
